@@ -2,18 +2,32 @@ const express = require('express')
 const app = express()
 const port = 3005
 const mongoose = require('mongoose');
+const Articale = require("./Models/artical");
+
+
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 
 app.get('/', (req, res) => {
   res.sendFile("Views/index.html", { root: __dirname })
 })
 
 
-mongoose.connect('mongodb+srv://mohamedcreateur09:dev123@cluster0.wkeom4m.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0')
-.then(() => {
-app.listen(port, () => {
-  console.log(`http://localhost:${port}`);
-})
- })
-.catch((err) => {
-  console.log("The error is : " + err);
+mongoose.connect('mongodb+srv://mohamedcreateur09:dev123@cluster0.wkeom4m.mongodb.net/yoo?retryWrites=true&w=majority&appName=Cluster0')
+  .then(() => {
+    app.listen(port, () => {
+      console.log(`http://localhost:${port}`);
+    })
+  })
+  .catch((err) => {
+    console.log("The error is : " + err);
+  });
+
+app.post("/all-articls", (req, res) => {
+  const artical = new Articale(req.body);
+  artical.save().then(() => {
+    res.redirect("/");
+  }).catch((err) => {
+    console.log("the erreur is : " + err);
+  })
 });

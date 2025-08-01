@@ -11,9 +11,16 @@
     </style>
 </head>
 <body>
-    <h1>What's your name ?</h1>
-    <input type="text">
-    <br><br>
-    <button>Send to DB</button>
+    <form action="/all-articls" method="post">
+        <label for="tiltle">Article tiltle:</label>
+        <input type="text" name="tiltle" id="tiltle">
+
+        <label for="Summary">Article Summary:</label>
+        <input type="text" name="Summary" id="Summary">
+
+        <label for="body">Article body:</label>
+        <input type="text" name="body" id="body">
+        <button> Submit</button>
+    </form>
 </body>
 </html>
